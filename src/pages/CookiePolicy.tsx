@@ -314,6 +314,7 @@ const CookiePolicy = () => {
                 <p className="text-gray-700"><strong>{t.contact.company}</strong></p>
                 <p className="text-gray-700">Email: info@shawmekimmigration.com</p>
                 <p className="text-gray-700">{currentLanguage === 'ar' ? 'الهاتف:' : 'Phone:'} +966501367513</p>
+                <p className="text-gray-700">{currentLanguage === 'ar' ? 'واتساب:' : 'WhatsApp:'} +966501367513</p>
                 <p className="text-gray-700">{currentLanguage === 'ar' ? 'العنوان: الشوامخ، المملكة العربية السعودية' : 'Address: Alshawamekh, Saudi Arabia'}</p>
               </div>
             </div>

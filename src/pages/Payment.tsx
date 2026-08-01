@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CreditCard, ArrowLeft, ExternalLink, Shield, AlertTriangle, Lock, CheckCircle } from 'lucide-react';
+import { CreditCard, ArrowLeft, ExternalLink, Shield, AlertTriangle, Lock, CheckCircle, Phone, MessageCircle } from 'lucide-react';
 import { isProductionReady, paymentConfig } from '../config/payment';
 
 // Extend window interface for Moyasar
@@ -483,7 +483,11 @@ const Payment = () => {
                   <span className="text-sm text-gray-600">info@alshawamekhimmigration.com</span>
                 </div>
                 <div className="flex items-center">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full mr-3"></div>
+                  <Phone size={16} className="text-blue-600 mr-3 flex-shrink-0" />
+                  <span className="text-sm text-gray-600">+966501367513</span>
+                </div>
+                <div className="flex items-center">
+                  <MessageCircle size={16} className="text-green-600 mr-3 flex-shrink-0" />
                   <span className="text-sm text-gray-600">+966501367513</span>
                 </div>
                 <p className="text-sm text-gray-500">

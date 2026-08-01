@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Menu, X, Phone, Mail, MapPin, ChevronDown, CreditCard } from 'lucide-react';
+import { Menu, X, Phone, Mail, MapPin, ChevronDown, CreditCard, MessageCircle } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 // Using logo from public directory for both Header and favicon
 const logo = '/assets/logo.png';
@@ -102,6 +102,10 @@ const Header = () => {
               <div className="flex items-center space-x-2 rtl:space-x-reverse">
                 <Phone size={16} />
                 <span className="whitespace-nowrap">{t('company.phone')}</span>
+              </div>
+              <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                <MessageCircle size={16} />
+                <span className="whitespace-nowrap">{t('company.whatsapp')}</span>
               </div>
               <div className="flex items-center space-x-2 rtl:space-x-reverse">
                 <Mail size={16} />

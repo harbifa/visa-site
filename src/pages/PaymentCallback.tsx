@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCircle, XCircle, ArrowLeft, Download, Phone, Mail, AlertCircle } from 'lucide-react';
+import { CheckCircle, XCircle, ArrowLeft, Download, Phone, Mail, AlertCircle, MessageCircle } from 'lucide-react';
 import { generatePaymentReceipt } from '../utils/pdfReceipt';
 
 interface PaymentResult {
@@ -325,6 +325,10 @@ const PaymentCallback = () => {
             </div>
             <div className="flex items-center">
               <Phone className="mr-2" size={16} />
+              <span>+966501367513</span>
+            </div>
+            <div className="flex items-center">
+              <MessageCircle className="mr-2" size={16} />
               <span>+966501367513</span>
             </div>
             <p className="pt-2 text-xs text-blue-600">

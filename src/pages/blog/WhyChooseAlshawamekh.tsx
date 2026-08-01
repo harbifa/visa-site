@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Clock, ArrowLeft, CheckCircle, Award, Users, Globe } from 'lucide-react';
+import { Calendar, Clock, ArrowLeft, CheckCircle, Award, Users, Globe, Phone, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 
 const WhyChooseAlshawamekh = () => {
@@ -125,7 +125,8 @@ const WhyChooseAlshawamekh = () => {
           title: "Ready to Start Your Immigration Journey?",
           description: "Don't leave your immigration dreams to chance. Contact our certified consultants today for a free assessment and discover how we can help you achieve your goals.",
           buttonText: "Get Free Assessment",
-          contactText: "Or call us directly at +966501367513"
+          contactText: "Or call us directly at +966501367513",
+          whatsappText: "WhatsApp us directly at +966501367513"
         }
       }
     },
@@ -243,7 +244,8 @@ const WhyChooseAlshawamekh = () => {
           title: "مستعد لبدء رحلة الهجرة الخاصة بك؟",
           description: "لا تترك أحلام الهجرة للصدفة. اتصل بمستشارينا المعتمدين اليوم للحصول على تقييم مجاني واكتشف كيف يمكننا مساعدتك في تحقيق أهدافك.",
           buttonText: "احصل على تقييم مجاني",
-          contactText: "أو اتصل بنا مباشرة على +966501367513"
+          contactText: "أو اتصل بنا مباشرة على +966501367513",
+          whatsappText: "أو تواصل معنا عبر واتساب على +966501367513"
         }
       }
     }
@@ -433,9 +435,16 @@ const WhyChooseAlshawamekh = () => {
                 {t.sections.cta.buttonText}
               </Link>
               
-              <p className="text-blue-100">
-                {t.sections.cta.contactText}
-              </p>
+              <div className="flex flex-col items-center gap-2 text-blue-100">
+                <p className="inline-flex items-center gap-2">
+                  <Phone size={18} />
+                  <span>{t.sections.cta.contactText}</span>
+                </p>
+                <p className="inline-flex items-center gap-2">
+                  <MessageCircle size={18} />
+                  <span>{t.sections.cta.whatsappText}</span>
+                </p>
+              </div>
             </div>
           </section>
 

@@ -21,6 +21,7 @@ const resources = {
         "credentials": "ICCRC Registered Associates",
         "location": "Shwamek, Saudi Arabia",
         "phone": "+966501367513",
+        "whatsapp": "+966501367513",
         "email": "info@shawmekimmigration.com"
       },
       "countries": {
@@ -929,6 +930,7 @@ const resources = {
         "credentials": "شركاء مسجلون في ICCRC",
         "location": "الشوامخ، المملكة العربية السعودية",
         "phone": "+966501367513",
+        "whatsapp": "+966501367513",
         "email": "info@shawmekimmigration.com"
       },
       "countries": {

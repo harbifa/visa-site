@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { emailConfig } from '../config/emailjs';
 import { useLanguage } from '../hooks/useLanguage';
@@ -50,6 +50,10 @@ const Contact = () => {
         },
         phone: {
           title: "Phone",
+          number: "+966501367513"
+        },
+        whatsapp: {
+          title: "WhatsApp",
           number: "+966501367513"
         },
         email: {
@@ -127,6 +131,10 @@ const Contact = () => {
         },
         phone: {
           title: "الهاتف",
+          number: "+966501367513"
+        },
+        whatsapp: {
+          title: "واتساب",
           number: "+966501367513"
         },
         email: {
@@ -375,6 +383,16 @@ const Contact = () => {
                   <div>
                     <h3 className="text-lg font-semibold text-gray-900 mb-1">{t.contactInfo.phone.title}</h3>
                     <p className="text-gray-600">{t.contactInfo.phone.number}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4 rtl:space-x-reverse">
+                  <div className="bg-green-100 p-3 rounded-full">
+                    <MessageCircle className="text-green-600" size={24} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-1">{t.contactInfo.whatsapp.title}</h3>
+                    <p className="text-gray-600">{t.contactInfo.whatsapp.number}</p>
                   </div>
                 </div>
                 

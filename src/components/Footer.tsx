@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -91,6 +91,10 @@ const Footer = () => {
               <div className="flex items-center space-x-3 rtl:space-x-reverse">
                 <Phone size={20} className="text-blue-400 flex-shrink-0" />
                 <span className="text-gray-300">{t('company.phone')}</span>
+              </div>
+              <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                <MessageCircle size={20} className="text-green-400 flex-shrink-0" />
+                <span className="text-gray-300">{t('company.whatsapp')}</span>
               </div>
               <div className="flex items-center space-x-3 rtl:space-x-reverse">
                 <Mail size={20} className="text-blue-400 flex-shrink-0" />
