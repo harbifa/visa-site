@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useLanguage } from './hooks/useLanguage';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import MobileBookingBar from './components/MobileBookingBar';
 import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
@@ -62,6 +63,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <MobileBookingBar />
       </div>
     </Router>
     
