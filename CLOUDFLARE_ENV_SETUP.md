@@ -1,5 +1,10 @@
 # إعداد متغيرات البيئة في Cloudflare Pages
 
+> ⚠️ **تحديث أمني (ديسمبر 2026):** لا تضف `VITE_MOYASAR_SECRET_KEY` ولا `VITE_MOYASAR_WEBHOOK_SECRET` أبداً.
+> أي متغير يبدأ بـ`VITE_` ينضاف لملفات الموقع العامة ويقدر أي زائر يشوفه.
+> المفتاح السري صار اسمه `MOYASAR_SECRET_KEY` (بدون `VITE_`) ويُضاف كـ **Secret** فقط. التفاصيل في `BOOKING_SETUP.md`.
+
+
 ## 🚀 الطريقة الأفضل والأكثر أماناً!
 
 ### 1. إعداد متغيرات البيئة في Cloudflare Dashboard:
@@ -23,14 +28,8 @@
    ```
 
    ```
-   Variable Name: VITE_MOYASAR_SECRET_KEY
+   Variable Name: MOYASAR_SECRET_KEY        (بدون VITE_ ، ونوعه Secret)
    Value: sk_live_YOUR_ACTUAL_SECRET_KEY
-   Environment: Production
-   ```
-
-   ```
-   Variable Name: VITE_MOYASAR_WEBHOOK_SECRET
-   Value: your_webhook_secret_here
    Environment: Production
    ```
 
@@ -58,8 +57,7 @@ VITE_PAYMENT_ENV=sandbox
 # Local Production Testing
 VITE_PAYMENT_ENV=production
 VITE_MOYASAR_PUBLISHABLE_KEY=pk_live_YOUR_ACTUAL_PUBLISHABLE_KEY
-VITE_MOYASAR_SECRET_KEY=sk_live_YOUR_ACTUAL_SECRET_KEY
-VITE_MOYASAR_WEBHOOK_SECRET=your_webhook_secret_here
+# المفتاح السري لا يوضع هنا. للسيرفر المحلي ضعه في ملف .dev.vars باسم MOYASAR_SECRET_KEY
 VITE_BASE_URL=http://localhost:5173
 ```
 
@@ -114,7 +112,6 @@ console.log('Has Publishable Key:', !!import.meta.env.VITE_MOYASAR_PUBLISHABLE_K
 ```javascript
 // functions/api/webhook.js
 export async function onRequestPost(context) {
-  const webhookSecret = context.env.VITE_MOYASAR_WEBHOOK_SECRET;
   // معالجة الـ webhook
 }
 ```

@@ -1,42 +1,38 @@
-// Payment Configuration
-// Centralized configuration for Moyasar payment integration
+// Payment Configuration (BROWSER — public values only)
+// SECURITY: this file is bundled into public JavaScript. Never put the Moyasar SECRET key
+// here or in any VITE_* variable. Secret-key calls live in functions/ (Cloudflare Pages
+// Functions) and read MOYASAR_SECRET_KEY from the server environment.
 
 export interface PaymentConfig {
   apiUrl: string;
   publishableKey: string;
-  secretKey: string;
   currency: string;
   environment: 'sandbox' | 'production';
   callbackUrl: string;
   successUrl?: string;
   failureUrl?: string;
-  webhookSecret?: string;
 }
 
 // Default configuration for sandbox environment
 const SANDBOX_CONFIG: PaymentConfig = {
   apiUrl: 'https://api.moyasar.com/v1',
   publishableKey: 'pk_test_qGA8XATWbQZHJVbFdFdWDhur6xm9dUJjEQAib1FL',
-  secretKey: 'sk_test_HjibPiUhUdnzkEkGEyYKPttNE45E12gWBsQlkFN1',
   currency: 'SAR',
   environment: 'sandbox',
   callbackUrl: `${window.location.origin}/payment/callback`,
   successUrl: `${window.location.origin}/payment/success`,
   failureUrl: `${window.location.origin}/payment/failed`,
-  webhookSecret: import.meta.env.VITE_MOYASAR_WEBHOOK_SECRET || 'sandbox_webhook_secret',
 };
 
 // Production configuration using environment variables
 const PRODUCTION_CONFIG: PaymentConfig = {
   apiUrl: 'https://api.moyasar.com/v1',
   publishableKey: import.meta.env.VITE_MOYASAR_PUBLISHABLE_KEY || 'pk_live_YOUR_LIVE_PUBLISHABLE_KEY',
-  secretKey: import.meta.env.VITE_MOYASAR_SECRET_KEY || 'sk_live_YOUR_LIVE_SECRET_KEY',
   currency: 'SAR',
   environment: 'production',
   callbackUrl: `${window.location.origin}/payment/callback`,
   successUrl: `${window.location.origin}/payment/success`,
   failureUrl: `${window.location.origin}/payment/failed`,
-  webhookSecret: import.meta.env.VITE_MOYASAR_WEBHOOK_SECRET || 'production_webhook_secret',
 };
 
 // Determine environment from process.env or default to sandbox
@@ -46,8 +42,7 @@ const getEnvironment = (): 'sandbox' | 'production' => {
   
   // Force sandbox if no valid production keys are available
   if (env === 'production') {
-    const hasValidKeys = import.meta.env.VITE_MOYASAR_PUBLISHABLE_KEY?.startsWith('pk_live_') &&
-                        import.meta.env.VITE_MOYASAR_SECRET_KEY?.startsWith('sk_live_');
+    const hasValidKeys = import.meta.env.VITE_MOYASAR_PUBLISHABLE_KEY?.startsWith('pk_live_');
     
     if (!hasValidKeys) {
       console.warn('⚠️ Production environment requested but no valid live keys found. Falling back to sandbox.');
@@ -63,12 +58,10 @@ const getEnvironment = (): 'sandbox' | 'production' => {
 const validateProductionConfig = (config: PaymentConfig): boolean => {
   if (config.environment === 'production') {
     // Check if live keys are properly configured
-    if (config.publishableKey === 'pk_live_YOUR_LIVE_PUBLISHABLE_KEY' || 
-        config.secretKey === 'sk_live_YOUR_LIVE_SECRET_KEY' ||
-        !config.publishableKey.startsWith('pk_live_') ||
-        !config.secretKey.startsWith('sk_live_')) {
-      console.error('❌ PRODUCTION MODE ERROR: Live Moyasar keys are not configured properly!');
-      console.error('Please set VITE_MOYASAR_PUBLISHABLE_KEY and VITE_MOYASAR_SECRET_KEY in your .env file');
+    if (config.publishableKey === 'pk_live_YOUR_LIVE_PUBLISHABLE_KEY' ||
+        !config.publishableKey.startsWith('pk_live_')) {
+      console.error('❌ PRODUCTION MODE ERROR: Live Moyasar publishable key is not configured properly!');
+      console.error('Please set VITE_MOYASAR_PUBLISHABLE_KEY (publishable key only) in the environment');
       return false;
     }
   }
@@ -112,12 +105,7 @@ export const isSandbox = (): boolean => {
 export const isProductionReady = (): boolean => {
   if (import.meta.env.VITE_PAYMENT_ENV === 'production') {
     const publishableKey = import.meta.env.VITE_MOYASAR_PUBLISHABLE_KEY;
-    const secretKey = import.meta.env.VITE_MOYASAR_SECRET_KEY;
-    
-    return publishableKey && 
-           secretKey && 
-           publishableKey.startsWith('pk_live_') && 
-           secretKey.startsWith('sk_live_');
+    return !!publishableKey && publishableKey.startsWith('pk_live_');
   }
   return false;
 };

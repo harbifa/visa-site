@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Menu, X, Phone, Mail, MapPin, ChevronDown, CreditCard, MessageCircle } from 'lucide-react';
+import { Menu, X, Phone, Mail, MapPin, ChevronDown, CreditCard, MessageCircle, CalendarCheck } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 // Using logo from public directory for both Header and favicon
 const logo = '/assets/logo.png';
@@ -58,7 +58,7 @@ const Header = () => {
     }
     
     // إنشاء timeout جديد
-    timeoutRef.current = setTimeout(() => {
+    timeoutRef.current = window.setTimeout(() => {
       setActiveDropdown(null);
       timeoutRef.current = null;
     }, 300);
@@ -196,6 +196,13 @@ const Header = () => {
             <Link to="/contact" className="text-gray-700 hover:text-blue-900 transition-colors">
               {t('navigation.contact')}
             </Link>
+            <Link
+              to="/booking"
+              className="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-md font-medium transition-colors inline-flex items-center gap-2"
+            >
+              <CalendarCheck size={16} />
+              {t('navigation.book_consultation')}
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -240,6 +247,14 @@ const Header = () => {
               
               <Link to="/contact" className="text-gray-700 hover:text-blue-900" onClick={() => setIsMenuOpen(false)}>
                 {t('navigation.contact')}
+              </Link>
+              <Link
+                to="/booking"
+                className="bg-blue-700 text-white px-4 py-2 rounded-md font-medium inline-flex items-center gap-2 self-start"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <CalendarCheck size={16} />
+                {t('navigation.book_consultation')}
               </Link>
             </div>
           </div>

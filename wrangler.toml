@@ -1,0 +1,41 @@
+# Cloudflare Pages config (used by `wrangler pages dev` and by Pages builds).
+# Secrets are NOT stored here (set them in the Cloudflare dashboard per environment).
+#
+# Production and Preview use SEPARATE D1 databases, so a test booking in a preview deployment
+# can never occupy a real slot. Replace both database_id values after creating the databases
+# (see BOOKING_SETUP.md).
+name = "visa-site"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+# Which deployment this is. Payments are bound to it (functions/_lib/env.ts): production takes only
+# live payments, preview/local only test payments — whatever hostname the request arrived on
+# (the custom domain or <project>.pages.dev). Local `wrangler pages dev` overrides it via .dev.vars.
+# Non-secret settings live here because this file is the source of truth for Pages: plain "Text"
+# variables set in the dashboard do NOT apply while it exists. Only Secrets are set in the dashboard:
+# MOYASAR_SECRET_KEY, RESEND_API_KEY, STAFF_EMAIL (per environment). See BOOKING_SETUP.md.
+[vars]
+DEPLOY_ENV = "production"
+PAYMENT_MODE = "live"
+SITE_URL = "https://shawmekimmigration.com"
+EMAIL_FROM = "Shawamek Immigration <booking@shawmekimmigration.com>"
+
+# Preview: SITE_URL is left out on purpose, so redirect URLs use the preview deployment's own address.
+[env.preview.vars]
+DEPLOY_ENV = "preview"
+PAYMENT_MODE = "test"
+EMAIL_FROM = "Shawamek Immigration <booking@shawmekimmigration.com>"
+
+# Production (branch: main) — and local `wrangler pages dev`
+[[d1_databases]]
+binding = "DB"
+database_name = "visa-site-db"
+database_id = "7cbec90f-0e8f-4fb6-9f6e-5974e6ec5494"
+migrations_dir = "migrations"
+
+# Preview deployments (every other branch)
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "visa-site-db-preview"
+database_id = "32a273f1-7978-4954-a2de-1ec1666aa96b"
+migrations_dir = "migrations"

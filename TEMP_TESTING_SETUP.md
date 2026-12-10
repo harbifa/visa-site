@@ -1,5 +1,9 @@
 # إعداد مؤقت للاختبار - في انتظار مفاتيح ميسر
 
+> ⚠️ **ملف قديم — تحديث أمني (ديسمبر 2026):** أي متغير يبدأ بـ`VITE_` يصير مكشوفاً في ملفات الموقع العامة.
+> المفتاح السري لميسّر اسمه الآن `MOYASAR_SECRET_KEY` (بدون `VITE_`) ويُضاف كـ Secret في Cloudflare فقط، وما فيه حاجة لـ webhook secret.
+> المرجع المعتمد: `BOOKING_SETUP.md`.
+
 ## 🎯 **الهدف:**
 تفعيل وضع الاختبار حتى تحصل على المفاتيح الصحيحة من ميسر.
 
@@ -10,7 +14,6 @@
 ```env
 # إعداد مؤقت للاختبار
 VITE_PAYMENT_ENV=sandbox
-VITE_MOYASAR_WEBHOOK_SECRET=daf0ffb0d8564dd9b720850a054cade3
 VITE_BASE_URL=http://localhost:5173
 ```
 
@@ -38,8 +41,7 @@ npm run dev
 # للاستخدام الحقيقي
 VITE_PAYMENT_ENV=production
 VITE_MOYASAR_PUBLISHABLE_KEY=pk_live_xxxxxxxxx
-VITE_MOYASAR_SECRET_KEY=sk_live_xxxxxxxxx
-VITE_MOYASAR_WEBHOOK_SECRET=daf0ffb0d8564dd9b720850a054cade3
+MOYASAR_SECRET_KEY=sk_live_xxxxxxxxx
 VITE_BASE_URL=https://your-domain.com
 ```
 

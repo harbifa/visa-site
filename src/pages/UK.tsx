@@ -208,7 +208,7 @@ const UK = () => {
             </button>
             <button 
               className="border-2 border-white text-white hover:bg-white hover:text-blue-800 font-bold py-3 px-8 rounded-lg transition-colors"
-              onClick={handleNavigateToContact}
+              onClick={() => navigate('/booking')}
             >
               {t('pages:uk.cta.secondary_btn')}
             </button>

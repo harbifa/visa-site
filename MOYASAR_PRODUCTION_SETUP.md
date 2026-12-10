@@ -1,5 +1,9 @@
 # دليل تفعيل الدفع الفعلي في ميسر
 
+> ⚠️ **ملف قديم — تحديث أمني (ديسمبر 2026):** أي متغير يبدأ بـ`VITE_` يصير مكشوفاً في ملفات الموقع العامة.
+> المفتاح السري لميسّر اسمه الآن `MOYASAR_SECRET_KEY` (بدون `VITE_`) ويُضاف كـ Secret في Cloudflare فقط، وما فيه حاجة لـ webhook secret.
+> المرجع المعتمد: `BOOKING_SETUP.md`.
+
 ## نظرة عامة
 هذا الدليل يوضح كيفية تفعيل الدفع الفعلي في ميسر بدلاً من الوضع التجريبي.
 
@@ -26,10 +30,9 @@ VITE_PAYMENT_ENV=production
 
 # مفاتيح ميسر الفعلية
 VITE_MOYASAR_PUBLISHABLE_KEY=pk_live_YOUR_ACTUAL_PUBLISHABLE_KEY
-VITE_MOYASAR_SECRET_KEY=sk_live_YOUR_ACTUAL_SECRET_KEY
+MOYASAR_SECRET_KEY=sk_live_YOUR_ACTUAL_SECRET_KEY
 
 # Secret Token للـ Webhook (مطلوب لتأمين الإشعارات)
-VITE_MOYASAR_WEBHOOK_SECRET=daf0ffb0d8564dd9b720850a054cade3
 
 # رابط الموقع الأساسي
 VITE_BASE_URL=https://your-domain.com

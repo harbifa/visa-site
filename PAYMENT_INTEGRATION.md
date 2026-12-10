@@ -1,3 +1,7 @@
+> ⛔ **هذا الدليل ملغي (ديسمبر 2026).** يشرح طريقة دفع وwebhook قديمة ما عادت مستخدمة، وبعض الملفات اللي يذكرها انحذفت.
+> نظام الحجز الجديد ينشئ لكل حجز فاتورة من ميسّر فيها رابط إشعار خاص فيها، وما يحتاج أي webhook ولا رمز سري في لوحة ميسّر.
+> المرجع المعتمد: `BOOKING_SETUP.md`، والتفاصيل التقنية في `AGENTS.md`.
+
 # Moyasar Payment Integration
 
 ## Overview
@@ -30,7 +34,7 @@ src/
 ### Environment Variables
 The system uses sandbox credentials by default:
 - **Publishable Key**: `pk_test_qGA8XATWbQZHJVbFdFdWDhur6xm9dUJjEQAib1FL`
-- **Secret Key**: `sk_test_HjibPiUhUdnzkEkGEyYKPttNE45E12gWBsQlkFN1`
+- **Secret Key**: `sk_test_YOUR_TEST_SECRET_KEY`
 
 ### Switching to Production
 1. Replace sandbox keys with production keys in `src/utils/moyasar.ts`

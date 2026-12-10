@@ -1,4 +1,12 @@
+> ⛔ **هذا الدليل ملغي (ديسمبر 2026).** يشرح طريقة دفع وwebhook قديمة ما عادت مستخدمة، وبعض الملفات اللي يذكرها انحذفت.
+> نظام الحجز الجديد ينشئ لكل حجز فاتورة من ميسّر فيها رابط إشعار خاص فيها، وما يحتاج أي webhook ولا رمز سري في لوحة ميسّر.
+> المرجع المعتمد: `BOOKING_SETUP.md`، والتفاصيل التقنية في `AGENTS.md`.
+
 # دليل تكوين Callback URLs في ميسر
+
+> ⚠️ **ملف قديم — تحديث أمني (ديسمبر 2026):** أي متغير يبدأ بـ`VITE_` يصير مكشوفاً في ملفات الموقع العامة.
+> المفتاح السري لميسّر اسمه الآن `MOYASAR_SECRET_KEY` (بدون `VITE_`) ويُضاف كـ Secret في Cloudflare فقط، وما فيه حاجة لـ webhook secret.
+> المرجع المعتمد: `BOOKING_SETUP.md`.
 
 ## نظرة عامة
 الـ Callback URLs هي روابط يستخدمها ميسر لإرسال إشعارات حول حالة الدفع (نجح، فشل، في الانتظار) إلى موقعك.
@@ -42,7 +50,7 @@ https://your-domain.com/payment/callback
 
 #### د) Secret Token (مطلوب)
 ```
-daf0ffb0d8564dd9b720850a054cade3
+YOUR_WEBHOOK_TOKEN
 ```
 ⚠️ **مهم**: استخدم هذا الـ token الدقيق في ميسر وفي ملف `.env`
 
@@ -52,7 +60,7 @@ daf0ffb0d8564dd9b720850a054cade3
 Success URL: https://alshawamekh.com/payment/callback
 Failure URL: https://alshawamekh.com/payment/callback
 Callback URL: https://alshawamekh.com/payment/callback
-Secret Token: daf0ffb0d8564dd9b720850a054cade3
+Secret Token: YOUR_WEBHOOK_TOKEN
 ```
 
 ### 6. حفظ الإعدادات
@@ -62,7 +70,6 @@ Secret Token: daf0ffb0d8564dd9b720850a054cade3
 ### 7. إضافة Secret Token إلى التطبيق
 أضف هذا السطر إلى ملف `.env`:
 ```env
-VITE_MOYASAR_WEBHOOK_SECRET=daf0ffb0d8564dd9b720850a054cade3
 ```
 
 ## الأماكن المحتملة للعثور على الإعدادات

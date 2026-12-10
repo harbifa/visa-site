@@ -1,5 +1,9 @@
 # دليل اختبار صفحة الدفع - Payment Page Testing Guide
 
+> ⚠️ **ملف قديم — تحديث أمني (ديسمبر 2026):** أي متغير يبدأ بـ`VITE_` يصير مكشوفاً في ملفات الموقع العامة.
+> المفتاح السري لميسّر اسمه الآن `MOYASAR_SECRET_KEY` (بدون `VITE_`) ويُضاف كـ Secret في Cloudflare فقط، وما فيه حاجة لـ webhook secret.
+> المرجع المعتمد: `BOOKING_SETUP.md`.
+
 ## 🧪 اختبار في بيئة التطوير المحلية (Sandbox)
 
 ### الخطوة 1: إعداد البيئة المحلية
@@ -7,7 +11,7 @@
 ```
 VITE_PAYMENT_ENV=sandbox
 VITE_MOYASAR_PUBLISHABLE_KEY=pk_test_qGA8XATWbQZHJVbFdFdWDhur6xm9dUJjEQAib1FL
-VITE_MOYASAR_SECRET_KEY=sk_test_HjibPiUhUdnzkEkGEyYKPttNE45E12gWBsQlkFN1
+MOYASAR_SECRET_KEY=sk_test_YOUR_TEST_SECRET_KEY
 VITE_BASE_URL=http://localhost:5173
 ```
 

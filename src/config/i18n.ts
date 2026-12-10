@@ -13,7 +13,8 @@ const resources = {
         "blog": "Blog",
         "services": "Services",
         "contact": "Contact",
-        "pay_online": "Pay Online"
+        "pay_online": "Pay Online",
+        "book_consultation": "Book a Consultation"
       },
       "company": {
         "name": "Shawamek Visa Immigration",
@@ -922,7 +923,8 @@ const resources = {
         "blog": "المدونة",
         "services": "الخدمات",
         "contact": "اتصل بنا",
-        "pay_online": "دفع أونلاين"
+        "pay_online": "دفع أونلاين",
+        "book_consultation": "احجز استشارة"
       },
       "company": {
         "name": "الشوامخ للهجرة والتأشيرات",

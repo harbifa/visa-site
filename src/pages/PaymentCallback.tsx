@@ -19,61 +19,58 @@ const PaymentCallback = () => {
   const [paymentResult, setPaymentResult] = useState<PaymentResult>({ status: 'loading' });
 
   useEffect(() => {
-    // Get payment status from URL parameters
-    const status = searchParams.get('status');
+    // SECURITY: never trust status/amount from the URL (anyone can type ?status=paid).
+    // Only the payment id is taken from the URL; the real status comes from our server,
+    // which asks Moyasar with the secret key (functions/api/payment/verify.ts).
     const paymentId = searchParams.get('id');
-    const message = searchParams.get('message');
-    const amount = searchParams.get('amount');
-    const currency = searchParams.get('currency') || 'SAR';
-
-    // Get customer info from metadata if available
-    const customerName = searchParams.get('metadata[customer_name]') || searchParams.get('customer_name');
-    const serviceType = searchParams.get('metadata[service_type]') || searchParams.get('service_type');
-    const customerEmail = searchParams.get('metadata[customer_email]') || searchParams.get('customer_email');
-    const customerPhone = searchParams.get('metadata[customer_phone]') || searchParams.get('customer_phone');
-
-    console.log('🔄 Payment callback received:', {
-      status,
-      paymentId,
-      amount,
-      message,
-      customerName,
-      serviceType,
-      customerEmail,
-      customerPhone,
-    });
-
-    // Determine payment result based on status
-    if (status === 'paid') {
-      setPaymentResult({
-        status: 'success',
-        paymentId: paymentId || undefined,
-        amount: amount ? parseFloat(amount) / 100 : undefined, // Convert from halalas
-        currency,
-        customerName: customerName || undefined,
-        serviceType: serviceType || undefined,
-        customerEmail: customerEmail || undefined,
-        customerPhone: customerPhone || undefined,
-      });
-    } else if (status === 'failed') {
-      setPaymentResult({
-        status: 'failed',
-        paymentId: paymentId || undefined,
-        customerName: customerName || undefined,
-        serviceType: serviceType || undefined,
-      });
-    } else if (status === 'pending') {
-      setPaymentResult({
-        status: 'pending',
-        paymentId: paymentId || undefined,
-        customerName: customerName || undefined,
-        serviceType: serviceType || undefined,
-      });
-    } else {
-      setPaymentResult({
-        status: 'failed',
-      });
+    if (!paymentId) {
+      setPaymentResult({ status: 'failed' });
+      return;
     }
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(`/api/payment/verify?id=${encodeURIComponent(paymentId)}`, {
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => null);
+        if (cancelled) return;
+        if (!res.ok || !data?.payment) {
+          // Only a definitive answer (bad id / not found) is a failure. A server or Moyasar outage
+          // must not tell a possibly-charged customer to pay again.
+          const definitive = res.status === 400 || res.status === 404;
+          setPaymentResult({ status: definitive ? 'failed' : 'pending', paymentId });
+          return;
+        }
+        const p = data.payment as {
+          id: string;
+          status: string;
+          amount: number;
+          currency: string;
+          customerName: string | null;
+          serviceType: string | null;
+        };
+        const status: PaymentResult['status'] =
+          p.status === 'paid' || p.status === 'captured'
+            ? 'success'
+            : p.status === 'initiated' || p.status === 'authorized'
+              ? 'pending'
+              : 'failed';
+        setPaymentResult({
+          status,
+          paymentId: p.id,
+          amount: p.amount,
+          currency: p.currency,
+          customerName: p.customerName || undefined,
+          serviceType: p.serviceType || undefined,
+        });
+      } catch {
+        if (!cancelled) setPaymentResult({ status: 'pending', paymentId });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [searchParams]);
 
   const getStatusIcon = () => {

@@ -17,18 +17,17 @@ import UK from './pages/UK';
 import Europe from './pages/Europe';
 import USA from './pages/USA';
 import Payment from './pages/Payment';
-import PaymentDemo from './pages/PaymentDemo';
 import PaymentCallback from './pages/PaymentCallback';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import Disclaimer from './pages/Disclaimer';
 import CookiePolicy from './pages/CookiePolicy';
 import RefundPolicy from './pages/RefundPolicy';
+import Booking from './pages/Booking';
+import BookingConfirmation from './pages/BookingConfirmation';
 
 function App() {
   // Initialize language system
-  console.log("المفتاح:", import.meta.env.VITE_MOYASAR_PUBLISHABLE_KEY);
-
   useLanguage();
 
   return (
@@ -50,8 +49,9 @@ function App() {
             <Route path="/uk" element={<UK />} />
             <Route path="/europe" element={<Europe />} />
             <Route path="/usa" element={<USA />} />
+            <Route path="/booking" element={<Booking />} />
+            <Route path="/booking/confirmation" element={<BookingConfirmation />} />
             <Route path="/payment" element={<Payment />} />
-            <Route path="/payment/demo" element={<PaymentDemo />} />
             <Route path="/payment/callback" element={<PaymentCallback />} />
             <Route path="/payment-callback" element={<PaymentCallback />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />

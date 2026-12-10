@@ -62,8 +62,8 @@ const Contact = () => {
         },
         hours: {
           title: "Business Hours",
-          weekdays: "Sunday - Thursday: 9:00 AM - 6:00 PM",
-          weekends: "Friday - Saturday: Closed"
+          weekdays: "Saturday - Thursday: 9:00 AM - 12:00 PM and 5:00 PM - 10:00 PM",
+          weekends: "Friday: Closed"
         }
       },
       faq: {
@@ -143,8 +143,8 @@ const Contact = () => {
         },
         hours: {
           title: "ساعات العمل",
-          weekdays: "الأحد - الخميس: 9:00 صباحاً - 6:00 مساءً",
-          weekends: "الجمعة - السبت: مغلق"
+          weekdays: "السبت - الخميس: 9:00 صباحاً - 12:00 ظهراً، و5:00 - 10:00 مساءً",
+          weekends: "الجمعة: مغلق"
         }
       },
       faq: {

@@ -1,5 +1,9 @@
 # إعداد المفاتيح الحقيقية لمُيسر بشكل آمن
 
+> ⚠️ **ملف قديم — تحديث أمني (ديسمبر 2026):** أي متغير يبدأ بـ`VITE_` يصير مكشوفاً في ملفات الموقع العامة.
+> المفتاح السري لميسّر اسمه الآن `MOYASAR_SECRET_KEY` (بدون `VITE_`) ويُضاف كـ Secret في Cloudflare فقط، وما فيه حاجة لـ webhook secret.
+> المرجع المعتمد: `BOOKING_SETUP.md`.
+
 ## 🔒 الخطوات الآمنة لإعداد المفاتيح:
 
 ### 1. إنشاء ملف `.env` (محلي فقط):
@@ -15,10 +19,9 @@ VITE_PAYMENT_ENV=production
 
 # Moyasar Live Keys (استبدل بالمفاتيح الحقيقية)
 VITE_MOYASAR_PUBLISHABLE_KEY=pk_live_YOUR_ACTUAL_PUBLISHABLE_KEY
-VITE_MOYASAR_SECRET_KEY=sk_live_YOUR_ACTUAL_SECRET_KEY
+MOYASAR_SECRET_KEY=sk_live_YOUR_ACTUAL_SECRET_KEY
 
 # Webhook Secret (اختياري)
-VITE_MOYASAR_WEBHOOK_SECRET=your_webhook_secret_here
 
 # Base URL
 VITE_BASE_URL=https://your-domain.com
