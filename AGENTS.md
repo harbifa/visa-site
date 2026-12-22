@@ -4,6 +4,9 @@ This file is the single source of truth about this repository for an AI reviewer
 Read it fully before reviewing. The owner is non-technical and speaks Arabic; your
 review output goes to another agent (Claude) who will apply fixes.
 
+**Status (2026-12-23): the booking feature is LIVE in production since 2026-12-10** (`main` = `feature/consultation-booking`).
+Current operational state, configuration and open items are in `HANDOFF.md`.
+
 ## 1. What this project is
 
 Marketing + services website for **Alshawamekh (Shawamek) Visa Immigration**, an
@@ -41,7 +44,7 @@ migrations/                D1 SQL migrations (apply with wrangler d1 migrations 
                            guards (one pending per email+IP, next_check_at). BOTH applied to production and preview D1 (2026-12-09); add 0003+ for changes.
 src/
   App.tsx                  all routes
-  components/              Header, Footer, LanguageSwitcher
+  components/              Header, Footer, LanguageSwitcher, MobileBookingBar (fixed bottom booking button < lg)
   config/i18n.ts           inline translations
   config/payment.ts        public (publishable-key only) Moyasar config for the browser
   config/emailjs.ts        EmailJS ids (public by design)
@@ -51,6 +54,7 @@ src/
 wrangler.toml              Pages + D1 binding config
 .dev.vars.example          template for local secrets (real file .dev.vars is gitignored)
 BOOKING_SETUP.md           owner-facing setup steps (Arabic)
+HANDOFF.md                 current live state, config, gotchas, open items (read first in a new session)
 ```
 
 The many `*.md` files in the root (MOYASAR_*, PAYMENT_*, etc.) are old notes from earlier
