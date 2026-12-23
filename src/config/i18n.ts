@@ -1,6 +1,5 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
 
 // Translation resources
 const resources = {
@@ -1799,11 +1798,31 @@ const resources = {
   }
 };
 
+const LANGUAGE_KEY = 'preferredLanguage';
+
+/** The language the visitor chose with the switcher, or English on a first visit. */
+const initialLanguage = (): 'ar' | 'en' => {
+  try {
+    return localStorage.getItem(LANGUAGE_KEY) === 'ar' ? 'ar' : 'en';
+  } catch {
+    return 'en'; // storage blocked by the browser
+  }
+};
+
+export const rememberLanguage = (language: string) => {
+  try {
+    localStorage.setItem(LANGUAGE_KEY, language);
+  } catch {
+    /* storage blocked by the browser */
+  }
+};
+
 i18n
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
+    // Decided before the first render. Switching after it left some components in the browser's language.
+    lng: initialLanguage(),
     fallbackLng: 'en',
     defaultNS: 'common',
     load: 'languageOnly',

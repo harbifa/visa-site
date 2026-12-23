@@ -31,6 +31,10 @@ npx wrangler d1 execute visa-site-db --remote --json --command "SELECT substr(id
 **Changed and deployed to `main` 2026-12-23:** prices 200 SAR (office) / 100 SAR (online); in-office days Mon, Wed, Thu only
 (online stays Sat–Thu). See `functions/_lib/schedule.ts`. No migration needed.
 
+**Also 2026-12-23:** fixed the mixed Arabic/English page for first-time visitors with an Arabic browser. The start language
+(saved choice, else English) is now set in `src/config/i18n.ts` before the first render.
+Owner's decision: the Contact page keeps the general working hours (Sat–Thu); only in-office *appointments* are Mon/Wed/Thu.
+
 ## 2. Cloudflare configuration (done)
 
 - Pages project `visa-site` (git: `harbifa/visa-site`). Custom domain attached to this project.

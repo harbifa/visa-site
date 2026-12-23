@@ -1,22 +1,11 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { rememberLanguage } from '../config/i18n';
 
 export const useLanguage = () => {
   const { i18n } = useTranslation();
 
   useEffect(() => {
-    // Force English as default language if no preference is saved
-    const savedLanguage = localStorage.getItem('preferredLanguage');
-    
-    if (!savedLanguage) {
-      // First time visitor - set English as default
-      i18n.changeLanguage('en');
-      localStorage.setItem('preferredLanguage', 'en');
-    } else if (savedLanguage !== i18n.language) {
-      // User has a saved preference
-      i18n.changeLanguage(savedLanguage);
-    }
-
     // Update HTML attributes based on current language
     updateHtmlAttributes(i18n.language);
 
@@ -49,7 +38,7 @@ export const useLanguage = () => {
 
   const changeLanguage = (languageCode: string) => {
     i18n.changeLanguage(languageCode);
-    localStorage.setItem('preferredLanguage', languageCode);
+    rememberLanguage(languageCode);
   };
 
   return {

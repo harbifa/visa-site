@@ -23,7 +23,7 @@ Production domain: `https://shawmekimmigration.com`. Hosted on **Cloudflare Page
 |---|---|
 | Frontend | React 18 + TypeScript + Vite 5, Tailwind 3 (+ `tailwindcss-rtl`), `lucide-react` icons |
 | Routing | `react-router-dom` v6 (`BrowserRouter`), routes in `src/App.tsx` |
-| i18n | `i18next` + `react-i18next` + browser language detector. Resources are **inline** in `src/config/i18n.ts` (~80 KB). `src/locales/*.json` are NOT used (dead). The booking feature keeps its EN/AR strings in `src/pages/booking/content.ts` (same local-content-object pattern as `Contact.tsx`). |
+| i18n | `i18next` + `react-i18next`. Start language = saved `preferredLanguage`, else English, set in `init` before the first render (no browser detection). Resources are **inline** in `src/config/i18n.ts` (~80 KB). `src/locales/*.json` are NOT used (dead). The booking feature keeps its EN/AR strings in `src/pages/booking/content.ts` (same local-content-object pattern as `Contact.tsx`). |
 | Email (legacy forms) | EmailJS from the browser (`src/config/emailjs.ts`) — used by the Home assessment form and Contact form. |
 | Payments | Moyasar (Saudi gateway). Amounts in halalas (1 SAR = 100). |
 | Backend (NEW) | Cloudflare Pages Functions in `functions/` (Workers runtime), Cloudflare D1 (SQLite) bound as `DB`. |
