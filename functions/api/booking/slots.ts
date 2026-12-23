@@ -1,5 +1,7 @@
 // GET /api/booking/slots?from=YYYY-MM-DD&days=N
 // Returns bookable hours per date (Asia/Riyadh). Never reveals who booked.
+// `available` is what is free for any type; `weekdays` says on which weekdays each type can be booked
+// (one consultant, so a taken hour is taken for both types).
 import type { Env } from '../../_lib/env';
 import { errorJson, json } from '../../_lib/http';
 import { reconcileStaleHolds } from '../../_lib/booking';
@@ -7,6 +9,7 @@ import {
   MAX_DAYS_AHEAD,
   PRICES_HALALAS,
   SLOT_HOURS,
+  WORKING_WEEKDAYS,
   addDays,
   isBookableSlot,
   isValidDateString,
@@ -54,7 +57,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil
   for (let d = from; d <= to; d = addDays(d, 1)) {
     out.push({
       date: d,
-      available: SLOT_HOURS.filter((h) => isBookableSlot(d, h, now) && !taken.has(`${d}|${h}`)),
+      available: SLOT_HOURS.filter(
+        (h) => (isBookableSlot(d, h, 'online', now) || isBookableSlot(d, h, 'office', now)) && !taken.has(`${d}|${h}`),
+      ),
     });
   }
 
@@ -65,6 +70,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil
     lastDate: last,
     slotHours: SLOT_HOURS,
     prices: { office: PRICES_HALALAS.office / 100, online: PRICES_HALALAS.online / 100, currency: 'SAR' },
+    weekdays: WORKING_WEEKDAYS,
     days: out,
   });
 };

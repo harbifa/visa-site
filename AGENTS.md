@@ -64,8 +64,10 @@ iterations; several are outdated. Do not treat them as spec.
 
 ### Business rules (from the owner — authoritative)
 - Customer books a **1-hour consultation**.
-- Two types: **in office (حضوري) = 115 SAR**, **online = 75 SAR**. Prices are VAT-inclusive (15%).
-- Working days: **Saturday → Thursday**. **Friday closed.**
+- Two types: **in office (حضوري) = 200 SAR**, **online = 100 SAR** (owner's change, 2026-12-23; before: 115 / 75). Prices are VAT-inclusive (15%).
+- Working days: **online: Saturday → Thursday** (Friday closed); **in office: Monday, Wednesday, Thursday only**
+  (owner's change, 2026-12-23). Single source: `WORKING_WEEKDAYS` in `functions/_lib/schedule.ts`; the server enforces it on
+  `POST /api/booking` and sends it to the page as `weekdays` in the slots response.
 - Working hours (Asia/Riyadh, UTC+3, no DST): morning **09:00–12:00**, evening **17:00–22:00**.
   → slot start hours: `9, 10, 11, 17, 18, 19, 20, 21` (8 slots/day).
 - **One customer per slot** regardless of type (single consultant).
@@ -77,7 +79,8 @@ iterations; several are outdated. Do not treat them as spec.
 
 ### Architecture
 1. `GET /api/booking/slots?from=YYYY-MM-DD&days=N` → first reconciles stale holds with Moyasar (below), then
-   returns available hours per date (Riyadh time; hides past hours, Fridays, and every `pending`/`confirmed` slot).
+   returns available hours per date (Riyadh time; hides past hours, days closed for both types, and every `pending`/`confirmed` slot; the page
+   filters the days further by the chosen type using `weekdays`).
 2. `POST /api/booking` → validates input, reconciles stale holds, then handles the customer's unfinished checkout:
    pending rows with the same email AND IP, plus the `previousBookingId` the browser remembers (localStorage, bound to
    the same email). If that previous booking is already `confirmed`/`paid_conflict` → `409 already_paid`.
@@ -191,7 +194,7 @@ in git is revoked) and real Resend delivery (no key yet).
 1. **Payment integrity**: can a user get a `confirmed` booking or a "paid" receipt without paying,
    with a lower price, or by replaying someone else's invoice/payment id?
 2. **Double booking / races**: two users, same slot; hold expiry; payment after expiry.
-3. **Time logic**: Riyadh timezone, Friday closed, exact slot hours, past hours hidden,
+3. **Time logic**: Riyadh timezone, open weekdays per consultation type, exact slot hours, past hours hidden,
    date range limits, DST-free assumptions.
 4. **Secrets**: nothing secret in `src/` or `VITE_*`; no secret in logs/responses.
 5. **Input validation / injection**: SQL is parameterized; email HTML escapes user input;

@@ -63,7 +63,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
   if (notes === null) return errorJson('invalid_notes', 400);
 
   const now = Date.now();
-  if (!isBookableSlot(date, hour, now)) return errorJson('slot_unavailable', 409);
+  if (!isBookableSlot(date, hour, type, now)) return errorJson('slot_unavailable', 409);
   const keyProblem = paymentKeyProblem(env);
   if (keyProblem) {
     console.error('[booking] payments disabled: PAYMENT_MODE / Moyasar key / email settings do not match DEPLOY_ENV');
@@ -100,7 +100,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
     .bind(email, ip, previousId)
     .all<BookingRow>();
   // Resolve every other unfinished checkout before an identical one may be reused.
-  const isSame = (b: BookingRow) => b.slot_date === date && b.slot_hour === hour && b.consultation_type === type;
+  const isSame = (b: BookingRow) => b.slot_date === date && b.slot_hour === hour && b.consultation_type === type &&
+    b.amount_halalas === PRICES_HALALAS[type]; // after a price change the old invoice is replaced, not reused
   ownHolds.sort((a, b) => Number(isSame(a)) - Number(isSame(b)));
   for (const old of ownHolds) {
     const sameChoice = isSame(old);

@@ -6,9 +6,8 @@ Owner-facing setup guide (Arabic): `BOOKING_SETUP.md`.
 
 ## 1. What is live in production (https://shawmekimmigration.com)
 
-Branch `main` = `feature/consultation-booking` up to `5e22c5c` (fast-forward merged 2026-12-10). The branch has one more
-commit (docs only: this file + AGENTS.md / BOOKING_SETUP.md status notes), not pushed to `main` to avoid a needless
-production rebuild — merge it with the next real change.
+Branch `main` = `feature/consultation-booking` up to `5e22c5c` (fast-forward merged 2026-12-10), then the 2026-12-23
+price/days change below, also fast-forward merged. Both branches are at the same commit.
 
 | Commit | What |
 |---|---|
@@ -28,6 +27,9 @@ Production DB on 2026-12-23: 4 rows, all `expired` (abandoned unpaid checkouts, 
 ```
 npx wrangler d1 execute visa-site-db --remote --json --command "SELECT substr(id,1,8) ref,status,consultation_type,slot_date,slot_hour,amount_halalas,customer_email_sent_at IS NOT NULL cust,staff_email_sent_at IS NOT NULL staff FROM bookings ORDER BY created_at DESC LIMIT 5"
 ```
+
+**Changed and deployed to `main` 2026-12-23:** prices 200 SAR (office) / 100 SAR (online); in-office days Mon, Wed, Thu only
+(online stays Sat–Thu). See `functions/_lib/schedule.ts`. No migration needed.
 
 ## 2. Cloudflare configuration (done)
 

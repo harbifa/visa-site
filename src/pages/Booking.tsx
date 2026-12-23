@@ -19,11 +19,12 @@ interface SlotsResponse {
   today: string;
   lastDate: string;
   prices: { office: number; online: number; currency: string };
+  weekdays?: Record<ConsultationType, number[]>; // JS weekday numbers (Sun=0 … Sat=6)
   days: { date: string; available: number[] }[];
 }
 
 // Fallback prices for display before the API answers. The server decides the real price.
-const DEFAULT_PRICES = { office: 115, online: 75 };
+const DEFAULT_PRICES = { office: 200, online: 100 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const ymd = (y: number, m: number, d: number) => `${y}-${pad(m)}-${pad(d)}`;
@@ -32,7 +33,6 @@ const satFirstIndex = (date: string) => {
   const [y, m, d] = date.split('-').map(Number);
   return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 1) % 7;
 };
-const isFriday = (date: string) => satFirstIndex(date) === 6;
 
 const Booking = () => {
   const { currentLanguage } = useLanguage();
@@ -136,19 +136,29 @@ const Booking = () => {
     loadSlots();
   }, [loadSlots]);
 
+  // Whether the chosen consultation type is offered on this calendar column (Sat=0 … Fri=6).
+  const isOpenColumn = useCallback(
+    (column: number) => !slots?.weekdays || !type || slots.weekdays[type].includes((column + 6) % 7),
+    [slots, type],
+  );
+
+  // Free hours per date for the chosen consultation type.
   const availability = useMemo(() => {
     const map = new Map<string, number[]>();
-    slots?.days.forEach((d) => map.set(d.date, d.available));
+    slots?.days.forEach((d) => map.set(d.date, isOpenColumn(satFirstIndex(d.date)) ? d.available : []));
     return map;
-  }, [slots]);
+  }, [slots, isOpenColumn]);
 
-  // If a refresh removed the selected time, clear it.
+  // If a refresh removed the selected time, or the new type is not offered on the selected day, clear it.
   useEffect(() => {
-    if (selectedDate && selectedHour !== null && slots) {
+    if (selectedDate && !isOpenColumn(satFirstIndex(selectedDate))) {
+      setSelectedDate(null);
+      setSelectedHour(null);
+    } else if (selectedDate && selectedHour !== null && slots) {
       const hours = availability.get(selectedDate) ?? [];
       if (!hours.includes(selectedHour)) setSelectedHour(null);
     }
-  }, [availability, selectedDate, selectedHour, slots]);
+  }, [availability, isOpenColumn, selectedDate, selectedHour, slots]);
 
   const monthLabel = (y: number, m: number) =>
     new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', {
@@ -423,7 +433,7 @@ const Booking = () => {
                       </div>
                       <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-gray-500 mb-1">
                         {t.date.weekdays.map((w, i) => (
-                          <div key={w} className={i === 6 ? 'text-red-400' : ''}>
+                          <div key={w} className={isOpenColumn(i) ? '' : 'text-red-400'}>
                             {w}
                           </div>
                         ))}
@@ -433,8 +443,8 @@ const Booking = () => {
                           if (!date) return <div key={`e${i}`} />;
                           const inRange = date >= slots.today && date <= slots.lastDate;
                           const hours = availability.get(date) ?? [];
-                          const friday = isFriday(date);
-                          const enabled = inRange && !friday && hours.length > 0;
+                          const closed = !isOpenColumn(satFirstIndex(date));
+                          const enabled = inRange && !closed && hours.length > 0;
                           const selected = selectedDate === date;
                           return (
                             <button
@@ -447,14 +457,14 @@ const Booking = () => {
                               }}
                               aria-pressed={selected}
                               aria-label={formatDateLong(date, lang)}
-                              title={friday && inRange ? t.date.fridayClosed : undefined}
+                              title={closed && inRange ? t.date.closedDay : undefined}
                               className={`aspect-square rounded-lg text-sm flex items-center justify-center transition-colors ${
                                 selected
                                   ? 'bg-blue-700 text-white font-bold'
                                   : enabled
                                     ? 'bg-blue-50 text-blue-900 hover:bg-blue-100 font-medium'
                                     : 'text-gray-300 cursor-not-allowed'
-                              } ${friday && inRange ? 'line-through' : ''}`}
+                              } ${closed && inRange ? 'line-through' : ''}`}
                             >
                               {Number(date.slice(8))}
                             </button>
@@ -462,7 +472,7 @@ const Booking = () => {
                         })}
                       </div>
                       <p className="mt-3 text-xs text-gray-500 flex items-center gap-1">
-                        <CalendarDays size={14} /> {t.date.fridayClosed} · {t.date.timezone}
+                        <CalendarDays size={14} className="shrink-0" /> {type && `${t.date.openDays[type]} · `}{t.date.timezone}
                       </p>
                     </div>
 
